@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTK Citroen | Chennai's Authorised Citroen Dealer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#15181d;
+    --charcoal-2:#1e2229;
+    --paper:#f6f4ef;
+    --rouge:#c8102e;
+    --rouge-dark:#9c0c23;
+    --steel:#6b7280;
+    --line: rgba(255,255,255,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--charcoal);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  .chevron{
+    display:inline-flex;
+    align-items:center;
+    gap:2px;
+  }
+  .chevron span{
+    width:0; height:0;
+    border-top:7px solid transparent;
+    border-bottom:7px solid transparent;
+    border-left:11px solid var(--rouge);
+  }
+
+  /* LOGO SLOTS — replace the placeholder box with an <img> tag once you have the real files */
+  .logo-slot{
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.06); border:1px dashed rgba(255,255,255,0.35);
+    border-radius:4px; color:#7b818c; font-size:10px; text-align:center;
+    letter-spacing:0.5px; text-transform:uppercase; line-height:1.4; padding:6px;
+  }
+  .logo-slot.light{background:#fff; border:1px dashed #d8d5cd; color:var(--steel);}
+  .logo-slot img{max-width:100%; max-height:100%; object-fit:contain;}
+
+  .dual-logo{display:flex; align-items:center; gap:10px;}
+  .dual-logo .logo-slot{width:34px; height:34px;}
+  .dual-logo .divider{width:1px; height:22px; background:rgba(255,255,255,0.25);}
+
+  /* CAR IMAGE SLOTS — replace with <img src="your-photo.jpg"> once you have real photography */
+  .model-image{
+    width:100%; aspect-ratio:4/3; border-radius:3px; margin-bottom:6px;
+    overflow:hidden;
+  }
+
+  /* BENEFIT BADGE */
+  .badge{
+    display:inline-flex; align-items:center; gap:6px;
+    background:#fff4e8; color:#a1530a; border:1px solid #f0d3a8;
+    font-size:12px; font-weight:700; padding:6px 10px; border-radius:2px;
+    align-self:flex-start;
+  }
+  .badge::before{content:"★";}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--charcoal);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1160px; margin:0 auto; padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    color:var(--paper);
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:20px;
+    letter-spacing:0.3px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .nav-links{display:flex; gap:28px;}
+  .nav-links a{
+    color:#c7cbd3; font-size:14px; font-weight:500;
+  }
+  .nav-links a:hover{color:var(--paper);}
+  .nav-cta{
+    background:var(--rouge); color:#fff; padding:10px 18px;
+    border-radius:2px; font-weight:600; font-size:14px;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--rouge-dark);}
+  @media (max-width:800px){
+    .nav-links{display:none;}
+  }
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(180deg, var(--charcoal) 0%, var(--charcoal-2) 100%);
+    color:var(--paper);
+    padding:80px 24px 100px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1160px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  .eyebrow{
+    color:var(--rouge); font-weight:700; font-size:13px;
+    letter-spacing:2px; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  h1{
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:clamp(36px, 5vw, 58px);
+    line-height:1.05;
+    letter-spacing:-0.5px;
+  }
+  .hero p.sub{
+    margin-top:22px; font-size:17px; color:#b7bcc4; max-width:460px;
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    padding:14px 26px; font-weight:600; font-size:15px; border-radius:2px;
+    display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--rouge); color:#fff;}
+  .btn-primary:hover{background:var(--rouge-dark); transform:translateY(-1px);}
+  .btn-ghost{border:1px solid rgba(255,255,255,0.35); color:#fff;}
+  .btn-ghost:hover{border-color:#fff; transform:translateY(-1px);}
+
+  .hero-stats{
+    display:flex; gap:32px; margin-top:48px; border-top:1px solid var(--line); padding-top:24px;
+  }
+  .stat-num{font-family:'Archivo', sans-serif; font-weight:800; font-size:26px; color:#fff;}
+  .stat-label{font-size:12px; color:#8b909a; margin-top:4px;}
+
+  .hero-card{
+    background:var(--paper); border-radius:4px; padding:28px;
+    color:var(--charcoal);
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+  }
+  .hero-card h3{
+    font-family:'Archivo', sans-serif; font-weight:800; font-size:19px; margin-bottom:6px;
+  }
+  .hero-card p{font-size:13px; color:var(--steel); margin-bottom:18px;}
+  .hero-card .field{
+    display:block; width:100%; padding:12px 14px; margin-bottom:12px;
+    border:1px solid #d8d5cd; border-radius:2px; font-size:14px; font-family:inherit;
+    background:#fff;
+  }
+  .hero-card button{
+    width:100%; padding:14px; background:var(--charcoal); color:#fff; border:none;
+    font-weight:700; font-size:14px; border-radius:2px; cursor:pointer;
+  }
+  .hero-card button:hover{background:#000;}
+
+  /* SECTION LABEL */
+  .section{padding:90px 24px;}
+  .section-inner{max-width:1160px; margin:0 auto;}
+  .section-head{margin-bottom:48px; max-width:640px;}
+  .section-eyebrow{
+    color:var(--rouge); font-weight:700; font-size:13px; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:10px;
+  }
+  .section-head h2{
+    font-family:'Archivo', sans-serif; font-weight:800; font-size:clamp(26px,3.4vw,38px);
+    letter-spacing:-0.3px;
+  }
+  .section-head p{margin-top:14px; color:var(--steel); font-size:16px;}
+
+  /* MODELS */
+  .models{background:#fff;}
+  .model-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:#e4e1d8; border:1px solid #e4e1d8;
+  }
+  .model-card{
+    background:#fff; padding:32px 24px; display:flex; flex-direction:column; gap:14px;
+  }
+  .model-tag{
+    font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--rouge);
+  }
+  .model-card h3{font-family:'Archivo', sans-serif; font-weight:800; font-size:22px;}
+  .model-card .price{font-size:14px; color:var(--steel);}
+  .model-card .desc{font-size:14px; color:#4b5058; flex-grow:1;}
+  .model-card .cta{
+    font-size:13px; font-weight:700; color:var(--charcoal); border-bottom:2px solid var(--rouge);
+    padding-bottom:2px; align-self:flex-start; margin-top:6px;
+  }
+  @media (max-width:900px){
+    .model-grid{grid-template-columns:repeat(2,1fr);}
+    .hero-inner{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .model-grid{grid-template-columns:1fr;}
+  }
+
+  /* LOCATIONS */
+  .locations{background:var(--paper);}
+  .loc-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .loc-card{
+    background:#fff; border:1px solid #e4e1d8; padding:30px; border-radius:2px;
+  }
+  .loc-card .num{
+    font-family:'Archivo', sans-serif; font-weight:900; font-size:13px; color:var(--rouge);
+    letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px;
+  }
+  .loc-card h3{font-family:'Archivo', sans-serif; font-size:21px; font-weight:800; margin-bottom:10px;}
+  .loc-card .addr{color:var(--steel); font-size:14px; margin-bottom:20px; min-height:44px;}
+  .loc-actions{display:flex; gap:10px; flex-wrap:wrap;}
+  .loc-actions a{
+    font-size:13px; font-weight:600; padding:9px 14px; border-radius:2px;
+    border:1px solid #d8d5cd;
+  }
+  .loc-actions a.wa{background:#1e2229; color:#fff; border-color:#1e2229;}
+  @media (max-width:900px){.loc-grid{grid-template-columns:1fr;}}
+
+  /* OFFERS STRIP */
+  .offers{
+    background:var(--charcoal); color:#fff; padding:40px 24px;
+  }
+  .offers-inner{
+    max-width:1160px; margin:0 auto; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:24px;
+  }
+  .offer-item{display:flex; align-items:center; gap:12px; font-size:14px; color:#dfe1e6;}
+  .offer-item b{color:#fff;}
+
+  /* FINAL CTA */
+  .final{
+    background:var(--rouge); color:#fff; padding:70px 24px; text-align:center;
+  }
+  .final h2{
+    font-family:'Archivo', sans-serif; font-weight:900; font-size:clamp(26px,4vw,42px);
+    margin-bottom:16px;
+  }
+  .final p{font-size:16px; opacity:0.9; margin-bottom:30px;}
+  .final .btn-primary{background:#fff; color:var(--rouge);}
+  .final .btn-primary:hover{background:#f2f2f2;}
+  .final .btn-ghost{border-color:rgba(255,255,255,0.6);}
+
+  footer{
+    background:var(--charcoal-2); color:#8b909a; padding:28px 24px; text-align:center; font-size:13px;
+  }
+
+  /* Floating WhatsApp */
+  .float-wa{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    background:#1e2229; color:#fff; width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,0.35);
+    font-size:26px;
+  }
+  .float-wa:hover{background:#000;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <div class="dual-logo">
+        <div class="logo-slot"><img src="assets/vtk-logo.png" alt="VTK"></div>
+        <div class="divider"></div>
+        <div class="logo-slot"><img src="assets/citroen-logo.png" alt="Citroen"></div>
+      </div>
+      <span>VTK CITROEN</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#models">Models</a>
+      <a href="#locations">Showrooms</a>
+      <a href="#offers">Offers</a>
+    </nav>
+    <a class="nav-cta" href="tel:+919500075827">Call Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow"><span class="chevron"><span></span><span></span></span> Authorised Citroen Dealer, Chennai</div>
+      <h1>French engineering.<br>Made for Chennai roads.</h1>
+      <p class="sub">Explore the full Citroen range — C3X, Basalt X, Aircross X and the all-electric ë-C3X — at VTK Citroen's showrooms in Nungambakkam, OMR and Chitlapakkam.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#book">Book a Test Drive</a>
+        <a class="btn btn-ghost" href="#locations">Find a Showroom</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">4</div><div class="stat-label">Models on display</div></div>
+        <div><div class="stat-num">3</div><div class="stat-label">Chennai showrooms</div></div>
+        <div><div class="stat-num">6</div><div class="stat-label">Airbags, standard</div></div>
+      </div>
+    </div>
+
+    <div class="hero-card" id="book">
+      <h3>Book a free test drive</h3>
+      <p>Tell us where to reach you — our team will call within the day.</p>
+      <form id="leadForm" action="https://formspree.io/f/maqgzpne" method="POST">
+        <input class="field" type="text" name="name" placeholder="Your name" required>
+        <input class="field" type="tel" name="phone" placeholder="Phone number" required>
+        <select class="field" name="model">
+          <option>Interested in — C3X</option>
+          <option>Interested in — Basalt X</option>
+          <option>Interested in — Aircross X</option>
+          <option>Interested in — ë-C3X (Electric)</option>
+        </select>
+        <select class="field" name="showroom">
+          <option>Nearest showroom — Nungambakkam</option>
+          <option>Nearest showroom — OMR</option>
+          <option>Nearest showroom — Chitlapakkam</option>
+        </select>
+        <button type="submit">Request Call Back</button>
+        <p id="formStatus" style="font-size:13px; margin-top:10px; display:none;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const leadForm = document.getElementById('leadForm');
+  const formStatus = document.getElementById('formStatus');
+  leadForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = leadForm.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try{
+      const res = await fetch(leadForm.action, {
+        method: 'POST',
+        body: new FormData(leadForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        formStatus.style.display = 'block';
+        formStatus.style.color = '#1a7a3c';
+        formStatus.textContent = "Thanks! We'll call you shortly.";
+        leadForm.reset();
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch(err){
+      formStatus.style.display = 'block';
+      formStatus.style.color = 'var(--rouge)';
+      formStatus.textContent = "Couldn't send — please call or WhatsApp us instead.";
+    }
+    btn.disabled = false; btn.textContent = 'Request Call Back';
+  });
+</script>
+
+<section class="section models" id="models">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-eyebrow">The Range</div>
+      <h2>Four models. One French signature.</h2>
+      <p>From the city-ready C3X to the fully-electric ë-C3X, every Citroen at VTK is built on the same idea: comfort without compromise.</p>
+    </div>
+    <div class="model-grid">
+      <div class="model-card">
+        <div class="model-image"><img src="assets/c3x.png" alt="Citroen C3X" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="model-tag">Hatchback</div>
+        <h3>C3X</h3>
+        <div class="price">Starts ₹4.99 Lakh*</div>
+        <div class="desc">Turbo petrol and CNG options, with SUV-style stance and a fuel tank built for real Indian mileage.</div>
+        <span class="badge">₹50,000 Live Kit Free</span>
+        <a class="cta" href="#book">Test drive C3X →</a>
+      </div>
+      <div class="model-card">
+        <div class="model-image"><img src="assets/basalt-x.png" alt="Citroen Basalt X" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="model-tag">Coupe-SUV</div>
+        <h3>Basalt X</h3>
+        <div class="price">Starts ₹7.95 Lakh*</div>
+        <div class="desc">A coupe silhouette with SUV confidence — sculpted panels, premium cabin, no frills.</div>
+        <span class="badge">₹40,000 Kit Free</span>
+        <a class="cta" href="#book">Test drive Basalt X →</a>
+      </div>
+      <div class="model-card">
+        <div class="model-image"><img src="assets/aircross-x.png" alt="Citroen Aircross X" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="model-tag">SUV, 5/7-seater</div>
+        <h3>Aircross X</h3>
+        <div class="price">Starts ₹8.89 Lakh*</div>
+        <div class="desc">Flexi-Pro seating that adapts from weekday commutes to weekend escapes, with 6 airbags standard.</div>
+        <span class="badge">₹40,000 Kit Free</span>
+        <a class="cta" href="#book">Test drive Aircross X →</a>
+      </div>
+      <div class="model-card">
+        <div class="model-image"><img src="assets/ec3x.png" alt="Citroen eC3X" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="model-tag">Electric</div>
+        <h3>ë-C3X</h3>
+        <div class="price">Starts ₹6.89 Lakh*</div>
+        <div class="desc">Zero-emission city driving with real-world range — smart, silent, and effortless.</div>
+        <a class="cta" href="#book">Test drive ë-C3X →</a>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--steel); margin-top:18px;">*Ex-showroom prices, indicative — confirm current on-road price with our sales team. Kit offer valid on select variants, T&Cs apply.</p>
+  </div>
+</section>
+
+<section class="section locations" id="locations">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-eyebrow">Visit Us</div>
+      <h2>Three showrooms across Chennai.</h2>
+      <p>Walk in for a test drive, or reach out on WhatsApp and we'll bring the car to you.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <div class="num">Showroom 01</div>
+        <h3>Nungambakkam</h3>
+        <div class="addr">Old No 179, New No 8, Kodambakkam High Rd, Tirumurthy Nagar, Nungambakkam, Chennai, Tamil Nadu 600034</div>
+        <div class="loc-actions">
+          <a href="tel:+919500075827">Call</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=VTK+Citroen+Nungambakkam+8+Kodambakkam+High+Rd+Tirumurthy+Nagar+Chennai+600034" target="_blank" rel="noopener">Directions</a>
+          <a class="wa" href="https://wa.me/919500075827" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="num">Showroom 02</div>
+        <h3>OMR</h3>
+        <div class="addr">310, Rajiv Gandhi Salai, Elcot SEZ, Sholinganallur, Chennai, Tamil Nadu 600119</div>
+        <div class="loc-actions">
+          <a href="tel:+919500075827">Call</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=VTK+Citroen+310+Rajiv+Gandhi+Salai+Elcot+SEZ+Sholinganallur+Chennai+600119" target="_blank" rel="noopener">Directions</a>
+          <a class="wa" href="https://wa.me/919500075827" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <div class="loc-card">
+        <div class="num">Showroom 03</div>
+        <h3>Chitlapakkam</h3>
+        <div class="addr">Jothi Nagar, Chitlapakkam, Tambaram, Chennai, Tamil Nadu 600064</div>
+        <div class="loc-actions">
+          <a href="tel:+919500075827">Call</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=VTK+Citroen+Jothi+Nagar+Chitlapakkam+Tambaram+Chennai+600064" target="_blank" rel="noopener">Directions</a>
+          <a class="wa" href="https://wa.me/919500075827" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="offers" id="offers">
+  <div class="offers-inner">
+    <div class="offer-item"><b>₹50,000 Live Kit free</b>&nbsp;on C3X</div>
+    <div class="offer-item"><b>₹40,000 kit free</b>&nbsp;on Basalt X & Aircross X</div>
+    <div class="offer-item"><b>Easy EMI</b>&nbsp;on all models</div>
+    <div class="offer-item"><b>3yr / 1 lakh km</b>&nbsp;standard warranty</div>
+  </div>
+</div>
+
+<section class="final">
+  <h2>Ready to drive one home?</h2>
+  <p>Book a free test drive at your nearest VTK Citroen showroom.</p>
+  <div class="hero-ctas" style="justify-content:center; display:flex;">
+    <a class="btn btn-primary" href="#book">Book a Test Drive</a>
+    <a class="btn btn-ghost" href="https://wa.me/919500075827" target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  VTK Citroen — Nungambakkam · OMR · Chitlapakkam, Chennai. Authorised Citroen Dealer.
+</footer>
+
+<a class="float-wa" href="https://wa.me/919500075827" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+
+</body>
+</html>
